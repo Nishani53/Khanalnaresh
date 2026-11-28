@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.portrait|enc }}">
+  <meta name="theme-color" content="#0f1f19">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="/assets/style.css?v={{ asset_version }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav {% block nav_class %}{% endblock %}">
+    <div class="nav-inner">
+      <a class="mark" href="/" aria-label="{{ site.name }}, home">
+        <span class="mono" aria-hidden="true">NK</span><span class="mark-name">{{ site.name }}</span>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav id="nav-links" aria-label="Main">
+        {% for item in site.nav %}
+        <a href="{{ item.url }}"{% if page_url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div>
+        <p class="foot-name">{{ site.name }}</p>
+        <p class="foot-line">Forest economics, mass timber and the markets that keep forests healthy.</p>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% for l in site.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="wrap foot-small">© {{ year }} {{ site.name }}</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" type="button" aria-label="Close">Close</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <img alt="">
+    <button class="lb-next" type="button" aria-label="Next photo">›</button>
+    <p class="lb-count" aria-live="polite"></p>
+  </div>
+  <script>window.SITE_BASE = "{{ base }}";</script>
+  <script src="/assets/site.js?v={{ asset_version }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

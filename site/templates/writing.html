@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Writing</h1>
+  <p class="lede">Op-eds in newspapers across the US, Canada and Nepal, and longer essays on Nepal's economy and climate. Research should not stay inside journals.</p>
+  <div class="filters" role="group" aria-label="Show">
+    <button type="button" class="filter" data-filter="" aria-pressed="true">Everything <span>{{ writing|length }}</span></button>
+    <button type="button" class="filter" data-filter="oped" aria-pressed="false">Op-eds <span>{{ writing|selectattr("kind", "equalto", "oped")|list|length }}</span></button>
+    <button type="button" class="filter" data-filter="essay" aria-pressed="false">Essays <span>{{ writing|rejectattr("kind")|list|length }}</span></button>
+  </div>
+</section>
+<section class="wrap">
+  <ol class="essays" data-filterable>
+    {% for w in writing %}
+    <li class="essay" data-kind="{{ w.kind or 'essay' }}">
+      <a href="{{ w.link if w.kind == 'oped' and w.link else w.url }}"{% if w.kind == 'oped' %} target="_blank" rel="noopener"{% endif %}>
+        <span class="essay-where">{{ w.outlet if w.kind == 'oped' else 'Essay on this site' }}<span class="essay-date">{{ w.date|nice }}</span></span>
+        <span class="essay-title">{{ w.title|replace("Opinion: ", "") }}</span>
+        <span class="essay-sum">{{ w.summary }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

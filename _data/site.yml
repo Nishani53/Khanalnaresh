@@ -1,0 +1,43 @@
+# Settings for the new site design (used by build.py).
+name: Naresh Khanal
+title: Naresh Khanal | Forest Economist
+url: https://nishani53.github.io
+description: Forest economist studying how wood moves from forests to mills and markets, and what that means for rural jobs, wildfire risk and climate.
+tagline: Forest economist. I follow wood from the forest to the economy, and ask how it can pay for healthier forests.
+email: khanal.nishani53@gmail.com
+portrait: /images/nkprofile.png
+cv_pdf: /files/Khanal_CV 2026.pdf
+links:
+  - {label: Google Scholar, url: "https://scholar.google.com/citations?user=oUChg58AAAAJ&hl=en"}
+  - {label: ORCID, url: "https://orcid.org/0009-0009-5408-109X"}
+  - {label: ResearchGate, url: "https://www.researchgate.net/profile/Naresh-Khanal"}
+  - {label: LinkedIn, url: "https://www.linkedin.com/in/nishani53"}
+  - {label: GitHub, url: "https://github.com/Nishani53"}
+nav:
+  - {label: Research, url: /publications/}
+  - {label: Writing, url: /writing/}
+  - {label: Talks, url: /talks/}
+  - {label: Teaching, url: /teaching/}
+  - {label: Gallery, url: /photographs/}
+  - {label: CV, url: /cv/}
+
+# Research themes shown on the home page. "papers" match words in publication titles.
+themes:
+  - title: Mass timber and the bioeconomy
+    text: Where should mass timber plants be built, can the forest supply them, and what do they add to local economies? I combine feedstock maps, facility-location models and IMPLAN input-output analysis to answer that for Michigan and the Pacific Northwest.
+    papers: [mass timber processing facilities in Michigan, small-diameter wood]
+  - title: Markets, mills and competition
+    text: How far does a mill reach for its wood, and who competes for the same logs? I map market coverage and competition hotspots for sawlogs, pulpwood and biomass across four decades of Michigan data.
+    papers: [Historical Trends of Market Coverage]
+  - title: Paying for wildfire-safe forests
+    text: Thinning and restoration cost money. I study how markets for small, low-value wood can fund that work, and what happens to forests and towns when mills close.
+    papers: [When Sawmills Close, Market our Worst Woods]
+
+# Journey shown on the home page (oldest first).
+journey:
+  - {year: "2015", place: "Pokhara, Nepal", text: "BSc in Forestry at the Institute of Forestry, Tribhuvan University, on a full scholarship."}
+  - {year: "2017", place: "Nepal Himalaya", text: "Principal investigator on a community-based snow leopard conflict project funded by Japan's Keidanren Nature Conservation Fund."}
+  - {year: "2019", place: "Bardia National Park", text: "Thesis fieldwork on the tiger prey base, and camera-trap work with the WWF-led Biome Health Project."}
+  - {year: "2021", place: "Michigan State University", text: "MSc in Forestry. Market reach of wood products and the case for mass timber in Michigan."}
+  - {year: "2023", place: "Oregon State University", text: "MSc in Sustainable Forest Management. Turning restoration thinnings into mass timber in eastern Oregon."}
+  - {year: "2024", place: "Stockholm, Sweden", text: "Presented at the IUFRO World Congress, the largest gathering of forest scientists in the world."}

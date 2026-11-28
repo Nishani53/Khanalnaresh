@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block nav_class %}nav-over{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+{% endblock %}
+{% block content %}
+<section class="hero" aria-label="Introduction">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <h1 class="hero-name"><span>Naresh</span><span>Khanal</span></h1>
+    <p class="hero-line">{{ site.tagline }}</p>
+    <p class="hero-actions">
+      <a class="btn" href="/publications/">See the research</a>
+      <a class="btn ghost" href="/writing/">Read my op-eds</a>
+    </p>
+  </div>
+  <aside class="hero-legend" aria-hidden="true">
+    <p class="readout"><strong id="reach">0</strong> forest stands within reach</p>
+    <p class="readout"><strong id="supply">0</strong> green tons a day to the mill</p>
+    <p class="hint">Move across the map and the mill follows. The ring is how far it can afford to haul wood.</p>
+  </aside>
+</section>
+
+<section class="intro wrap">
+  <figure class="portrait">
+    <img src="{{ site.portrait|enc }}" alt="Naresh Khanal in a forest" width="520" height="520">
+  </figure>
+  <div class="intro-text">
+    <h2>Forests are economies too.</h2>
+    <p>I'm a forest economist. My work sits where regional economic modeling, spatial analysis and policy meet: where a mass timber plant should go, whether the forest around it can feed it, and what it adds to the towns nearby.</p>
+    <p>I trained as a forester in Nepal, counting tigers' prey in Bardia and measuring trees for national volume tables, before moving to the United States for graduate work at Michigan State and Oregon State. That path shapes how I see forests: as ecosystems and as livelihoods.</p>
+    <p class="intro-links"><a href="/cv/">Read the full CV</a><a href="{{ site.cv_pdf|enc }}">Download CV (PDF)</a></p>
+  </div>
+</section>
+
+<section class="print" aria-labelledby="print-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="print-h">In print</h2>
+      <p>I write for newspapers about forests, wildfire, mass timber and Nepal's economy, so that research reaches people who decide.</p>
+    </div>
+    <ol class="outlets">
+      {% for p in outlets %}
+      <li>
+        <a href="{{ p.link or p.url }}" target="_blank" rel="noopener">
+          <span class="outlet">{{ p.outlet }}</span>
+          <span class="headline">{{ p.title|replace("Opinion: ", "") }}</span>
+          <span class="when">{{ p.date|month }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="themes wrap" aria-labelledby="themes-h">
+  <div class="themes-side">
+    <h2 id="themes-h">What I work on</h2>
+    <p>{{ counts.papers }} journal articles, {{ counts.talks }} conference talks and posters, and two master's theses on how wood, money and policy move through forested regions.</p>
+    <a class="arrowless" href="/publications/">All research</a>
+  </div>
+  <div class="themes-list">
+    {% for t in themes %}
+    <article class="theme">
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.text }}</p>
+      {% for p in t["items"] %}
+      <a class="paper" href="{{ p.link if p.kind == 'oped' and p.link else p.url }}"><span class="paper-venue">{{ "Op-ed, " ~ p.outlet if p.kind == "oped" else p.venue }}, {{ p.date.year }}</span><span class="paper-title">{{ p.title }}</span></a>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="atlas" aria-labelledby="atlas-h">
+  <div class="wrap atlas-head">
+    <h2 id="atlas-h">Where the work has gone</h2>
+    <p>From fieldwork in Nepal's lowlands to conference halls in Stockholm. Click a point to see what happened there.</p>
+    <ul class="legend">
+      <li><i class="dot talk"></i>Talks and posters</li>
+      <li><i class="dot field"></i>Fieldwork</li>
+      <li><i class="dot study"></i>Study</li>
+    </ul>
+  </div>
+  <div id="map" class="map" role="region" aria-label="Map of talks, fieldwork and study locations"></div>
+</section>
+
+<section class="journey wrap" aria-labelledby="journey-h">
+  <h2 id="journey-h">The road so far</h2>
+  <ol>
+    {% for j in site.journey %}
+    <li>
+      <span class="j-year">{{ j.year }}</span>
+      <span class="j-place">{{ j.place }}</span>
+      <p>{{ j.text }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="strip" aria-labelledby="strip-h">
+  <div class="wrap strip-head">
+    <h2 id="strip-h">From the field</h2>
+    <a href="/photographs/">Open the gallery</a>
+  </div>
+  <div class="strip-track" tabindex="0" aria-label="Photos, scroll sideways">
+    {% for ph in strip %}
+    <a href="{{ ph.full }}" class="strip-item" data-zoom-group="strip"><img src="{{ ph.thumb }}" alt="" loading="lazy"></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="contact wrap">
+  <h2>Let's talk forests.</h2>
+  <p>I'm glad to hear from researchers, journalists, land managers and students about forest economics, mass timber or wildfire policy.</p>
+  <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.MAP_POINTS = {{ map_points|safe }};</script>
+<script src="/assets/leaflet/leaflet.js" defer></script>
+<script src="/assets/map.js?v={{ asset_version }}" defer></script>
+<script src="/assets/hero.js?v={{ asset_version }}" defer></script>
+{% endblock %}

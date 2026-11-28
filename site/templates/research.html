@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Research</h1>
+  <p class="lede">Journal articles, theses and contributions on forest markets, mass timber and the economics of restoration. Also on <a href="{{ site.links[0].url }}" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  <div class="filters" role="group" aria-label="Show">
+    {% set kinds = [("", "Everything"), ("article", "Journal articles"), ("thesis", "Theses"), ("oped", "Op-eds"), ("contribution", "Contributions")] %}
+    {% for k, label in kinds %}
+    <button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ pubs|length if not k else pubs|selectattr("kind", "equalto", k)|list|length }}</span></button>
+    {% endfor %}
+  </div>
+</section>
+<section class="wrap">
+  <ol class="entries" data-filterable>
+    {% for p in pubs %}
+    <li class="entry" data-kind="{{ p.kind }}">
+      <span class="entry-year">{{ p.date.year }}</span>
+      <div class="entry-main">
+        <span class="entry-kind">{{ {"article": "Journal article", "thesis": "Thesis", "oped": "Op-ed", "contribution": "Acknowledged contributor"}[p.kind] }}</span>
+        <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+        <span class="entry-venue">{{ p.venue }}</span>
+      </div>
+      {% if p.link %}<a class="entry-out" href="{{ p.link }}" target="_blank" rel="noopener">{{ "Read" if p.kind == "oped" else "Paper" }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
