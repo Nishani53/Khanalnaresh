@@ -1,11 +1,10 @@
 {% extends "base.html" %}
-{% block head %}<link rel="stylesheet" href="/assets/leaflet/leaflet.css">{% endblock %}
 {% block content %}
 <section class="page-head wrap">
   <h1>Talks</h1>
   <p class="lede">{{ talks|length }} talks and posters at meetings of the International Society of Forest Resource Economics, the Society of American Foresters, IUFRO and others.</p>
 </section>
-<div id="map" class="map map-small" role="region" aria-label="Map of talk locations"></div>
+<div class="wrap" style="margin-bottom:56px">{% include "atlas.html" %}</div>
 <section class="wrap">
   {% for y, items in talk_years.items() %}
   <div class="year-block">
@@ -28,6 +27,8 @@
 {% endblock %}
 {% block scripts %}
 <script>window.MAP_POINTS = {{ map_points|safe }}; window.MAP_ONLY_TALKS = true;</script>
-<script src="/assets/leaflet/leaflet.js" defer></script>
-<script src="/assets/map.js?v={{ asset_version }}" defer></script>
+<script src="/assets/vendor/d3-array.min.js" defer></script>
+<script src="/assets/vendor/d3-geo.min.js" defer></script>
+<script src="/assets/vendor/topojson-client.min.js" defer></script>
+<script src="/assets/atlas.js?v={{ asset_version }}" defer></script>
 {% endblock %}

@@ -41,3 +41,12 @@ journey:
   - {year: "2021", place: "Michigan State University", text: "MSc in Forestry. Market reach of wood products and the case for mass timber in Michigan."}
   - {year: "2023", place: "Oregon State University", text: "MSc in Sustainable Forest Management. Turning restoration thinnings into mass timber in eastern Oregon."}
   - {year: "2024", place: "Stockholm, Sweden", text: "Presented at the IUFRO World Congress, the largest gathering of forest scientists in the world."}
+
+# Methods and tools shown on the Research page.
+tools:
+  - title: Economics and modeling
+    items: [Forest resource economics, IMPLAN input-output analysis, Value-added and economic impact analysis, Econometrics, Optimization]
+  - title: Spatial and technical
+    items: [ArcGIS Pro, Network Analyst, Service-area and facility-location models, R, Python, Biomass and timber supply modeling]
+  - title: Management and planning
+    items: [Restoration optimization, Forest operations, Timber supply chain management, Forest inventory]

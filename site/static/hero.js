@@ -11,12 +11,19 @@
   const reachEl = document.getElementById("reach");
   const supplyEl = document.getElementById("supply");
 
-  const C = {
-    stand: "169, 201, 164",   // lichen
-    route: "169, 201, 164",
-    log: "224, 164, 88",      // timber
-    mill: "224, 164, 88",
-  };
+  // Colours come from the page's CSS variables, so the map follows light/dark mode.
+  const C = {};
+  function rgb(name) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const h = v.replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  }
+  function readColors() {
+    C.stand = rgb("--forest"); C.route = rgb("--forest"); C.log = rgb("--sap"); C.mill = rgb("--ink"); C.ring = rgb("--sky");
+  }
+  readColors();
+  addEventListener("themechange", () => { readColors(); if (reduce) draw(0); });
 
   let W = 0, H = 0, dpr = 1, stands = [], logs = [];
   const mill = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -51,7 +58,7 @@
         });
       }
     }
-    if (!mill.x) { mill.x = mill.tx = W * 0.68; mill.y = mill.ty = H * 0.52; }
+    if (!mill.x) { mill.x = mill.tx = W * 0.72; mill.y = mill.ty = H * 0.45; }
   }
 
   const reach = () => Math.max(170, Math.min(W, H) * 0.42);
@@ -71,7 +78,7 @@
     // Idle: the mill drifts slowly, scouting for a better site.
     if (!pointerActive || now - lastMove > 4000) {
       const k = (now - t0) / 9000;
-      mill.tx = W * (0.64 + 0.16 * Math.cos(k)); mill.ty = H * (0.5 + 0.2 * Math.sin(k * 1.3));
+      mill.tx = W * (0.7 + 0.14 * Math.cos(k)); mill.ty = H * (0.42 + 0.18 * Math.sin(k * 1.3));
     }
     mill.x += (mill.tx - mill.x) * Math.min(1, dt * 2.4);
     mill.y += (mill.ty - mill.y) * Math.min(1, dt * 2.4);
@@ -102,12 +109,12 @@
     const R = reach();
     // market area
     const g = ctx.createRadialGradient(mill.x, mill.y, 0, mill.x, mill.y, R);
-    g.addColorStop(0, `rgba(${C.mill}, 0.10)`);
-    g.addColorStop(1, `rgba(${C.mill}, 0)`);
+    g.addColorStop(0, `rgba(${C.ring}, 0.22)`);
+    g.addColorStop(1, `rgba(${C.ring}, 0)`);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(mill.x, mill.y, R, 0, Math.PI * 2); ctx.fill();
     ctx.setLineDash([3, 7]);
-    ctx.strokeStyle = `rgba(${C.mill}, 0.35)`; ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(${C.ring}, 0.8)`; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(mill.x, mill.y, R, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
 
@@ -115,13 +122,13 @@
     for (const s of stands) {
       if (s.fade < 0.02) continue;
       const c = control(s);
-      ctx.strokeStyle = `rgba(${C.route}, ${0.16 * s.fade})`;
+      ctx.strokeStyle = `rgba(${C.route}, ${0.14 * s.fade})`;
       ctx.lineWidth = 0.6 + s.vol * 0.25;
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.quadraticCurveTo(c.x, c.y, mill.x, mill.y); ctx.stroke();
     }
     // stands
     for (const s of stands) {
-      const a = 0.28 + 0.62 * s.fade;
+      const a = 0.22 + 0.6 * s.fade;
       ctx.fillStyle = `rgba(${C.stand}, ${a})`;
       ctx.beginPath(); ctx.arc(s.x, s.y, 1.2 + s.vol * 1.1, 0, Math.PI * 2); ctx.fill();
     }
@@ -130,15 +137,17 @@
       const c = control(l.s);
       const p = pointOn(l.s, c, l.t), q = pointOn(l.s, c, Math.max(0, l.t - 0.035));
       ctx.strokeStyle = `rgba(${C.log}, ${0.95 - l.t * 0.4})`;
-      ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.lineWidth = 3; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     }
     // mill
     const pulse = reduce ? 0 : (Math.sin(now / 420) + 1) / 2;
-    ctx.strokeStyle = `rgba(${C.mill}, ${0.35 + 0.3 * pulse})`; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(mill.x, mill.y, 14 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = `rgba(${C.log}, ${0.5 + 0.4 * pulse})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(mill.x, mill.y, 16 + pulse * 7, 0, Math.PI * 2); ctx.stroke();
+    // a tiny sawmill: roof and building
     ctx.fillStyle = `rgb(${C.mill})`;
-    ctx.beginPath(); ctx.arc(mill.x, mill.y, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(mill.x - 9, mill.y - 1); ctx.lineTo(mill.x, mill.y - 9); ctx.lineTo(mill.x + 9, mill.y - 1); ctx.closePath(); ctx.fill();
+    ctx.fillRect(mill.x - 7, mill.y - 1, 14, 9);
   }
 
   let last = performance.now();

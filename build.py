@@ -244,6 +244,8 @@ def main() -> None:
     teaching = load_collection("_teaching", "teaching")
     for p in posts:
         p["type"] = "Essay"
+        p["kind"] = "essay"
+        p["minutes"] = max(1, round(len(re.findall(r"\w+", p["_body"])) / 230))
     for p in pubs:
         p["kind"] = {"Journal Article": "article", "Thesis": "thesis", "OpEd": "oped",
                      "Acknowledged Contributor": "contribution"}.get(p.get("type"), "article")
@@ -252,7 +254,7 @@ def main() -> None:
 
     articles = [p for p in pubs if p["kind"] == "article"]
     opeds = [p for p in pubs if p["kind"] == "oped"]
-    writing = sorted(opeds + posts, key=lambda x: x["date"], reverse=True)
+    writing = sorted(pubs + posts, key=lambda x: x["date"], reverse=True)
 
     # one entry per newspaper for the "In print" band (newest article from each)
     outlets, seen = [], set()
@@ -323,10 +325,11 @@ def main() -> None:
         pages.append(url)
 
     pages: list[str] = []
-    render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles,
+    game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
+    render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
            map_points=json.dumps(map_points), strip=strip, counts=dict(papers=len(articles), opeds=len(opeds),
            talks=len(talks), countries=3), latest_writing=writing[:4])
-    render("research.html", "/publications/", title="Research", pubs=pubs)
+    render("research.html", "/publications/", title="Research", pubs=pubs, themes=site.get("themes", []), articles=articles)
     render("writing.html", "/writing/", title="Writing", writing=writing, outlets=outlets)
     render("redirect.html", "/year-archive/", target="/writing/")
     render("talks.html", "/talks/", title="Talks", talk_years=talk_years, talks=talks, map_points=json.dumps(map_points))
@@ -350,6 +353,20 @@ def main() -> None:
     for extra in ROOT.glob("google*.html"):
         shutil.copy2(extra, OUT / extra.name)
     (OUT / ".nojekyll").write_text("")
+    # search index for the Ctrl+K palette
+    kinds = {"article": "Peer-reviewed article", "thesis": "Thesis", "oped": "Op-ed", "essay": "Essay",
+             "contribution": "Contribution"}
+    index = [{"title": w["title"], "url": w["url"], "kind": kinds[w["kind"]], "year": w["date"].year,
+              "text": " ".join([w["title"], w.get("venue", ""), w.get("outlet", ""), w["summary"], kinds[w["kind"]]]).lower()}
+             for w in writing]
+    index += [{"title": t["short_title"], "url": t["url"], "kind": t["format"], "year": t["date"].year,
+               "text": " ".join([t["title"], t["venue"], str(t.get("location", ""))]).lower()} for t in talks]
+    index += [{"title": t["title"], "url": t["url"], "kind": "Teaching", "year": t["date"].year,
+               "text": " ".join([t["title"], t["venue"]]).lower()} for t in teaching]
+    index += [{"title": label, "url": url, "kind": "Page", "year": "", "text": label.lower()} for label, url in
+              [("Research", "/publications/"), ("Writing", "/writing/"), ("Talks", "/talks/"), ("Teaching", "/teaching/"),
+               ("Gallery", "/photographs/"), ("CV", "/cv/"), ("Where would you build the mill? (game)", "/#mill-game")]]
+    (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(
