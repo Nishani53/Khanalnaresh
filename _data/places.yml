@@ -17,3 +17,4 @@ extra:
   - {name: "Lowland Nepal", latlng: [28.700, 80.600], kind: Fieldwork, text: "Forest inventory and national volume tables"}
   - {name: "Nepal Himalaya", latlng: [28.800, 83.600], kind: Fieldwork, text: "Snow leopard conflict mitigation project"}
   - {name: "Pacific Northwest", latlng: [45.330, -121.700], kind: Fieldwork, text: "The Forests Dialogue field visit, 2025"}
+  - {name: "Orono, Maine", latlng: [44.901, -68.672], kind: Study, text: "University of Maine: current work on spruce budworm and wood supply"}

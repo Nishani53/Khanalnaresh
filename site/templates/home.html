@@ -6,7 +6,7 @@
   <div class="hero-inner">
     <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm</p>
     <h1 class="hero-name">Naresh<br><span class="hl">Khanal.</span></h1>
-    <p class="hero-line">I'm a <strong>forest economist</strong>. I follow wood from the forest to the mill to the market, and ask how that trip can pay for healthier forests and stronger rural towns.</p>
+    <p class="hero-line">I'm a <strong>forest economist</strong>. I follow wood from the forest to the mill to the market, and ask how mills, policy and pests change that trip for forests and rural towns.</p>
     <p class="hero-actions">
       <a class="btn" href="#mill-game">Play: build a mill</a>
       <a class="btn ghost" href="/writing/">Read my work</a>
@@ -28,10 +28,10 @@
     </figure>
     <div class="intro-text">
       <h2>Forests are economies too.</h2>
-      <p>My work sits where regional economic modeling, spatial analysis and policy meet: where a mass timber plant should go, whether the forest around it can feed it, and what it adds to the towns nearby.</p>
-      <p>I trained as a forester in Nepal, surveying the tiger's prey in Bardia and measuring trees for national volume tables, before graduate work at Michigan State and Oregon State. So I see forests both ways: as ecosystems, and as somebody's paycheck.</p>
+      <p>My work sits where economics, spatial analysis and policy meet: where a mass timber plant should go and whether the forest can feed it, what happens to harvests and prices when a mill closes, whether new forest rules change where owners cut, and what a spruce budworm outbreak puts at risk for Maine's mills.</p>
+      <p>I trained as a forester in Nepal, surveying the tiger's prey in Bardia and measuring trees for national volume tables, before graduate work at Michigan State, Oregon State and now the University of Maine. So I see forests both ways: as ecosystems, and as somebody's paycheck.</p>
       <ul class="chips" aria-label="Methods I use">
-        <li>IMPLAN input-output</li><li>ArcGIS Network Analyst</li><li>Facility location</li><li>R and Python</li><li>Econometrics</li><li>Supply chain modeling</li>
+        <li>IMPLAN input-output</li><li>ArcGIS Network Analyst</li><li>Facility location</li><li>Causal inference</li><li>Satellite harvest data</li><li>Benefit-cost analysis</li><li>R and Python</li>
       </ul>
       <p class="intro-links"><a href="/cv/">Read the CV</a><a href="{{ site.cv_pdf|enc }}">Download CV (PDF)</a><a href="/publications/">Research</a></p>
     </div>
@@ -91,7 +91,7 @@
   <div class="wrap themes">
     <div class="themes-side">
       <h2 id="themes-h">What I work on</h2>
-      <p>{{ counts.papers }} peer-reviewed articles, {{ counts.opeds }} op-eds, {{ counts.talks }} conference talks and posters, and two master's theses on how wood, money and policy move through forested regions.</p>
+      <p>{{ counts.papers }} peer-reviewed articles, {{ counts.opeds }} op-eds, {{ counts.talks }} conference talks and posters, and two master's theses on how wood, money and policy move through forested regions, with more on the way.</p>
       <a class="eyebrowless" href="/publications/">More about the research</a>
     </div>
     <div class="themes-list">
@@ -102,6 +102,9 @@
         <p>{{ t.text }}</p>
         {% for p in t["items"] %}
         <a class="paper" href="{{ p.link if p.kind == 'oped' and p.link else p.url }}"><span class="paper-venue">{{ "Op-ed, " ~ p.outlet if p.kind == "oped" else p.venue }}, {{ p.date.year }}</span><span class="paper-title">{{ p.title }}</span></a>
+        {% endfor %}
+        {% for w in t.in_progress or [] %}
+        <p class="wip"><span class="wip-stage">{{ w.stage }}</span><span class="paper-title">{{ w.title }}</span></p>
         {% endfor %}
       </article>
       {% endfor %}
